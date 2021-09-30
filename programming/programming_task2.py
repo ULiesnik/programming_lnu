@@ -1,37 +1,35 @@
-def list_input(l):
-    is_valid=0
-    while is_valid==0:
-        try:
-            m=-1
-            while m<=0:
-                print("Enter the size of the list (m must be positive!):")
-                m=int(input())
-            print("Enter the numbers:")
-            for i in range(m):
-                print("a[",i,"]=",end="")
-                l.append(int(input()))
-                is_valid=1
-        except ValueError:
-            print("This is not valid! Try again please:")
+def positive_num_input(condition_text):
+    n=-1
+    while n<=0:
+        n=num_input(condition_text)    
+    return n
 
-def matrix_input(matrix):
+def num_input(condition_text):
     is_valid=0
     while is_valid==0:
         try:
-            n=-1
-            while n<=0:
-                print("Enter the order of the matrix (n must be positive!):")
-                n=int(input())
-            for i in range(n):
-                row=[]
-                for j in range(n):
-                    print("element[",i,"][",j,"]=",end="")
-                    e=int(input())
-                    row.append(e)
-                matrix.append(row)
+            print(condition_text)
+            n=int(input())
             is_valid=1
         except ValueError:
             print("This is not valid! Try again please:")
+    return n
+
+def list_input(l):
+    m=positive_num_input("Enter the size of the list (m must be positive!):")
+    print("Enter the numbers:")
+    for i in range(m):
+        condition="a["+str(i)+"]:"
+        l.append(num_input(condition))
+
+def matrix_input(matrix):
+    n=positive_num_input("Enter the order of the matrix (n must be positive!):")
+    for i in range(n):
+        row=[]
+        for j in range(n):
+            condition="element["+str(i)+"]["+str(j)+"]:"
+            row.append(num_input(condition))
+        matrix.append(row)
 
 def matrix_output(matr):
     print("Matrix now is:")
