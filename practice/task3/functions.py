@@ -2,14 +2,19 @@ import LinkedList as L
 import validation as v
 
 def maxAverageSearchAndOutput(l):
-    l.maxAverageSearchAndOutput()
+    k=v.positive_num_less_than_n("Enter 0<k<n:", self.length())
+    l.maxAverageSearchAndOutput(k)
 
 def enter(l):
     l.enter()
     l.output()
 
 def rand(l):
-    l.rand()
+    n=v.positive_num_input("Enter the number of elements in list (n must be positive):")
+    print("Enter the diapason for list elements:")
+    a=v.num_input("a:") 
+    b=v.num_input("b:")
+    l.rand(n,a,b)
     l.output()
 
 def remove(l):
