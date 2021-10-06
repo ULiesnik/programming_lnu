@@ -37,11 +37,8 @@ class LinkedList:
             condition="element["+str(i)+"]:"
             self.add(v.num_input(condition))
 
-    def rand(self):
-        n=v.positive_num_input("Enter the number of elements in list (n must be positive):")
-        print("Enter the diapason for list elements:")
-        a=v.num_input("a:") 
-        b=v.num_input("b:")
+    def rand(self,n,a,b):
+        v.chackIfLess(a,b)
         for i in range(n):
             e=random.randint(a,b)
             self.add(e)
@@ -119,8 +116,7 @@ class LinkedList:
                 pos=i+1
         return pos
 
-    def maxAverageSearchAndOutput(self):
-        k=v.positive_num_less_than_n("Enter 0<k<n:", self.length())
+    def maxAverageSearchAndOutput(self,k):
         number=self.findPos(k)
         print("Position is",number)
         print(self.average(k,number), end=" ")
