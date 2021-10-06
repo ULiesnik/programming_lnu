@@ -2,7 +2,7 @@ import LinkedList as L
 import validation as v
 
 def maxAverageSearchAndOutput(l):
-    k=v.positive_num_less_than_n("Enter 0<k<n:", self.length())
+    k=v.positive_num_less_than_n("Enter 0<k<n:", l.length())
     l.maxAverageSearchAndOutput(k)
 
 def enter(l):
