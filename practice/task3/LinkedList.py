@@ -38,7 +38,7 @@ class LinkedList:
             self.add(v.num_input(condition))
 
     def rand(self,n,a,b):
-        v.chackIfLess(a,b)
+        a,b=v.chackIfLess(a,b)
         for i in range(n):
             e=random.randint(a,b)
             self.add(e)
