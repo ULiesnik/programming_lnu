@@ -1,3 +1,9 @@
+def chackIfLess(a,b):
+    if(b<a):
+        t=a
+        a=b
+        b=t
+
 def positive_num_input(condition_text):
     n=-1
     while n<=0:
