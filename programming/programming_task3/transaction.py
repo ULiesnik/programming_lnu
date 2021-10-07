@@ -6,13 +6,9 @@ import json
 class Transaction:
     
     def print(self):
-        print("The transaction is made by ",self.payer_name)
-        print("(ID -",self.id)
-        print("card number -",self.card_number)
-        print("CVC -",self.cvc)
-        print("valid until -",self.month,".",self.year,")")
-        print("Date is ",self.date)
-        print("Amount is ", self.amount,'\n')
+        for key in self.__dict__:
+            print(key,":",self.__dict__[key])
+        print('\n')
 
     def input(self):
         self.payer_name=v.data_input("Name:",v.name_conditions_fulfilled,v.str_input)
@@ -24,17 +20,14 @@ class Transaction:
         self.date=v.date_input()
         self.amount=v.data_input("Amount:",v.amount_conditions_fulfilled,v.num_input)
 
-    def data_read(self, data):
+    def data_read(self,data):
         if v.data_type_check(data):
             if v.data_check(data,v.conditions):
-                self.payer_name=data["Name"]
-                self.id=data["ID"]
-                self.card_number=data["Card"]
-                self.month=data["Month"]
-                self.year=data["Year"]
-                self.cvc=data["CVC"]
-                self.date=date(data["yyyy"],data["mm"],data["dd"])
-                self.amount=data["Amount"]
+                for key in data:
+                    if key!="dd" and key!="mm" and key!="yyyy":
+                        self.__dict__[key]=data[key]
+                    else:
+                        self.date=date(data["yyyy"],data["mm"],data["dd"])
                 return True
             else:
                 return False
@@ -42,8 +35,8 @@ class Transaction:
             return False
 
     def data_as_str_line(self):
-        line='{"Name":"'+self.payer_name+'","ID":"'+self.id+'","Card":"'+self.card_number
-        line+='","CVC":"'+self.cvc+'","Month":"'+str(self.month)+'","Year":"'+str(self.year)
+        line='{"payer_name":"'+self.payer_name+'","id":"'+self.id+'","card_number":"'+self.card_number
+        line+='","cvc":"'+self.cvc+'","month":"'+str(self.month)+'","year":"'+str(self.year)
         line+='","yyyy":"'+str(self.date.year)+'","mm":"'+str(self.date.month)+'","dd":"'+str(self.date.day)
-        line+='","Amount":"'+str(self.amount)+'"}'
+        line+='","amount":"'+str(self.amount)+'"}'
         return line
