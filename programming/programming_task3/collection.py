@@ -20,14 +20,16 @@ class Collection:
         if found:
             T=self.array[pos]
             self.array.remove(T)
+            return True
+        return False
 
     def remove_from_file(self,file,value):
-        self.remove_member(value)
-        self.write_to_file(file)
+        if self.remove_member(value):
+            self.write_to_file(file)
 
     def edit(self,value):
-        self.remove_member(value)
-        self.new_member_input()
+        if self.remove_member(value):
+            self.new_member_input()
 
     def edit_in_file(self,file,value):
         self.edit(value)
