@@ -74,16 +74,16 @@ def amount_conditions_fulfilled(a):
     return False
 
 conditions={
-    "Name":name_conditions_fulfilled,
-    "ID":id_conditions_fulfilled,
-    "Card":card_conditions_fulfilled,
-    "CVC":cvc_conditions_fulfilled,
+    "payer_name":name_conditions_fulfilled,
+    "id":id_conditions_fulfilled,
+    "card_number":card_conditions_fulfilled,
+    "cvc":cvc_conditions_fulfilled,
     "dd":day_conditions_fulfilled,
     "mm":month_conditions_fulfilled,
     "yyyy":year_conditions_fulfilled,
-    "Month":month_conditions_fulfilled,
-    "Year":year_conditions_fulfilled,
-    "Amount":amount_conditions_fulfilled
+    "month":month_conditions_fulfilled,
+    "year":year_conditions_fulfilled,
+    "amount":amount_conditions_fulfilled
     }
 #for reading from files:
 def data_check(data,conditions):
@@ -95,7 +95,7 @@ def data_check(data,conditions):
 
 def data_type_check(data):
     for key in data:
-        if key=="dd" or key=="mm" or key=="yyyy" or key=="Month" or key=="Year" or key=="Amount":
+        if key=="dd" or key=="mm" or key=="yyyy" or key=="month" or key=="year" or key=="amount":
             try:
                 data[key]=int(data[key])
             except ValueError:
@@ -114,6 +114,7 @@ def file_name_input():
     file=str_input("Enter file name:")
     while not might_be_opened(file):
         file=str_input("Can not find such file. Enter name once again:")
+    return file
 #for menu:
 def choice_input(options):
     choice=input()
