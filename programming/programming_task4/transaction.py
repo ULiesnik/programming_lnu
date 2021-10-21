@@ -12,10 +12,10 @@ class Transaction:
         
     def input(self):
         for key in v.setters:
-            self.__dict__[key]=v.setters[key](v.value_set(v.types[key]))()
+            self.__dict__[key]=v.setters[key]()
 
     def data_read(self,data):
-        if v.data_checking(v.type_checking)(data,v.types,v.conditions):
+        if v.checking(data,v.types,v.conditions):
             for key in data:
                 if key!="dd" and key!="mm" and key!="yyyy":
                     self.__dict__[key]=data[key]
