@@ -3,9 +3,8 @@ import transaction as t
 import collection as c
 from datetime import date
 import json
-
 def read(C):
-    file=v.file_name_input(v.value_set())()
+    file=v.file_name_input()
     C.read_from_file(file)
     C.print()
 
@@ -22,7 +21,7 @@ def add(C):
     C.print()
 
 def add_to_file(C):
-    file=v.file_name_input(v.value_set())()
+    file=v.file_name_input()
     C.add_member_to_file(file)
     C.print()
 
@@ -35,7 +34,7 @@ def remove(C):
     C.remove_member(value)
 
 def remove_from_file(C):
-    file=v.file_name_input(v.value_set())()
+    file=v.file_name_input()
     value=v.value_set()("Enter identificator of transaction you want to remove:")
     C.remove_from_file(file,value)
 
@@ -44,6 +43,6 @@ def edit(C):
     C.edit(value)
 
 def edit_in_file(C):
-    file=v.file_name_input(v.value_set())()
+    file=v.file_name_input()
     value=v.value_set()("Enter identificator of transaction you want to edit:")
     C.edit_in_file(file,value)
