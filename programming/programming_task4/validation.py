@@ -15,100 +15,135 @@ def value_set(type=str):
 
 def name_set(input_metod):
     def setter():
-        name=input_metod("Name:")
+        name=input_metod()
         while not name_conditions_fulfilled(name):
             print("This is invalid value for name. Try again, please")
-            name=input_metod("Name:")
+            name=input_metod()
         return name
     return setter
 
+@name_set
+def name_setter():
+    return value_set()("Name:")
+
 def id_set(input_metod):
     def setter():
-        id=input_metod("ID (10 numerical symbols without white spaces):")
+        id=input_metod()
         while not id_conditions_fulfilled(id):
             print("This value is invalid for id. Try again, please")
-            id=input_metod("ID (10 numerical symbols without white spaces):")
+            id=input_metod()
         return id
     return setter
 
+@id_set
+def id_setter():
+    return value_set()("ID (10 numerical symbols without white spaces):")
+
 def card_set(input_metod):
     def setter():
-        card=input_metod("Card number (16 numerical symbols without white spaces):")
+        card=input_metod()
         while not card_conditions_fulfilled(card):
             print("This value is invalid for card number. Try again, please")
-            card=input_metod("Card number (16 numerical symbols without white spaces):")
+            card=input_metod()
         return card
     return setter
 
+@card_set
+def card_setter():
+    return value_set()("Card number (16 numerical symbols without white spaces):")
+
 def cvc_set(input_metod):
     def setter():
-        cvc=input_metod("CVC number of 3 or 4 numerical symbols:")
+        cvc=input_metod()
         while not cvc_conditions_fulfilled(cvc):
             print("This is invalid value for cvc. Try again, please")
-            cvc=input_metod("CVC number of 3 or 4 numerical symbols:")
+            cvc=input_metod()
         return cvc
     return setter
 
+@cvc_set
+def cvc_setter():
+    return value_set()("CVC number of 3 or 4 numerical symbols:")
+
 def month_set(input_metod):
     def setter():
-        m=input_metod("Month until valid:")
+        m=input_metod()
         while not month_conditions_fulfilled(m):
             print("This value is invalid for month. Try again, please")
-            m=input_metod("Month until valid:")
+            m=input_metod()
         return m
     return setter
 
+@month_set
+def month_setter():
+    return value_set(int)("Month until valid:")
+
 def year_set(input_metod):
     def setter():
-        y=input_metod("Year until valid:")
+        y=input_metod()
         while not year_conditions_fulfilled(y):
             print("This value is invalid for year. Try again, please")
-            y=input_metod("Year until valid:")
+            y=input_metod()
         return y
     return setter
 
+@year_set
+def year_setter():
+    return value_set(int)("Year until valid:")
+
 def amount_set(input_metod):
     def setter():
-        amount=input_metod("Amount:")
+        amount=input_metod()
         while not amount_conditions_fulfilled(amount):
             print("This value is invalid for amount. Try again, please")
-            amount=input_metod("Amount:")
+            amount=input_metod()
         return amount
     return setter
 
+@amount_set
+def amount_setter():
+    return value_set(int)("Amount:")
+
 def date_set(input_method):
     def setter():
-        y=input_method("Year:")
-        m=input_method("Month:")
-        d=input_method("Day:")
-        while not year_conditions_fulfilled(y) and not month_conditions_fulfilled(m) and not day_conditions_fulfilled(d):
+        y,m,d=input_method()
+        while not year_conditions_fulfilled(y) or not month_conditions_fulfilled(m) or not day_conditions_fulfilled(d):
             print("This values are invalid for date. Try again, please")
-            y=input_method("Year:")
-            m=input_method("Month:")
-            d=input_method("Day:")
+            y,m,d=input_method()
         return date(y,m,d)
     return setter
 
+@date_set
+def date_setter():
+    y=value_set(int)("Year:")
+    m=value_set(int)("Month:")
+    d=value_set(int)("Day:")
+    return y,m,d
+
 setters={
-    "payer_name":name_set,
-    "id":id_set,
-    "card_number":card_set,
-    "cvc":cvc_set,
-    "date":date_set,
-    "month":month_set,
-    "year":year_set,
-    "amount":amount_set
+    "payer_name":name_setter,
+    "id":id_setter,
+    "card_number":card_setter,
+    "cvc":cvc_setter,
+    "date":date_setter,
+    "month":month_setter,
+    "year":year_setter,
+    "amount":amount_setter
     }
 
 #functions with decorators for reading from file
-def file_name_input(input_metod):
+def file_name_set(input_metod):
     def setter():
-        file=input_metod("Enter file name:")
+        file=input_metod()
         while not might_be_opened(file):
             print("Try again, please")
-            file=input_metod("File name:")
+            file=input_metod()
         return file
     return setter
+
+@file_name_set
+def file_name_input():
+    return value_set()("Enter file name:")
 
 def data_checking(check):
     def conditions_checking(data,types,conditions):
@@ -120,8 +155,8 @@ def data_checking(check):
             return True
     return conditions_checking
                 
-
-def type_checking(data,types):
+@data_checking
+def checking(data,types):
     for key in data:
         try:
             data[key]=types[key](data[key])
@@ -215,5 +250,3 @@ def choice_input(options):
         choice=input()
         is_valid = choice in options
     return choice
-
-
