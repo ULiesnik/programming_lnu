@@ -50,8 +50,9 @@ class Caretaker:
             print("There is no memento to restore")
             return False
         memento=self.mementos.pop()
+        last=self.ordinator.save()
         self.ordinator.restore(memento)
-        self.undo_history.append(memento)
+        self.undo_history.append(last)
         return True
 
     def redo(self):
@@ -59,8 +60,9 @@ class Caretaker:
             print("There is no memento to restore")
             return False
         memento=self.undo_history.pop()
+        last=self.ordinator.save()
         self.ordinator.restore(memento)
-        self.mementos.append(memento)
+        self.mementos.append(last)
         return True
     
     def move_on(self):
