@@ -1,0 +1,5 @@
+Event "Add" (old list: [], new list: [0 0 0 0 0 ], added 5 element(s) on position 0)
+Event "Add" (old list: [0 0 0 0 0 ], new list: [0 0 0 3 6 9 34 68 5 50 0 0 ], added 7 element(s) on position 3)
+Event "Add" (old list: [0 0 0 3 6 9 34 68 5 50 0 0 ], new list: [0 2 2 2 2 0 0 3 6 9 34 68 5 50 0 0 ], added 4 element(s) on position 1)
+Event "Remove" (old list: [0 2 2 2 2 0 0 3 6 9 34 68 5 50 0 0 ], new list: [0 2 2 2 2 0 3 6 9 34 68 5 50 0 0 ], removed 1 element(s) from position 5)
+Event "Remove" (old list: [0 2 2 2 2 0 3 6 9 34 68 5 50 0 0 ], new list: [0 2 2 2 2 0 3 0 ], removed 7 element(s) from position 7)
