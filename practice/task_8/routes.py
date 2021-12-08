@@ -3,13 +3,14 @@ from sqlalchemy import desc
 import transaction as t
 import validation as v
 import user
+import blocklist as bl
 from application import app, db
-from flask_jwt_extended import create_access_token, jwt_required, get_jwt_identity
+from flask_jwt_extended import create_access_token, jwt_required, get_jwt
 import datetime
 
 
-@jwt_required
 @app.route('/transaction', methods=['POST'])
+@jwt_required()
 def add():
     _data = request.json
     _errors = {}
@@ -22,16 +23,19 @@ def add():
         return jsonify({"errors": _errors}), 400
 
 
-@jwt_required
 @app.route('/transaction/<_name>', methods=['PUT'])
+@jwt_required()
 def update(_name):
     transaction = t.Transaction.query.get(_name)
     if transaction:
+        db.session.delete(transaction)
         _data = request.json
         _errors = {}
         if v.checking(_data, v.types, v.conditions, _errors):
-            for key in _data:
-                transaction.__dict__[key] = _data[key]
+            db.session.delete(transaction)
+            db.session.commit()
+            _transaction = t.Transaction(_data)
+            db.session.add(_transaction)
             db.session.commit()
             return jsonify({"message": "Transaction was successfully updated"})
         else:
@@ -40,8 +44,8 @@ def update(_name):
         return jsonify({"message": "Not found"}), 404
 
 
-@jwt_required
 @app.route('/transaction/<_name>', methods=['DELETE'])
+@jwt_required()
 def delete(_name):
     transaction = t.Transaction.query.get(_name)
     if transaction:
@@ -108,12 +112,21 @@ def login():
     _data = request.json
     _user = user.User.query.get(_data["email"])
     if _user:
-        authorized = _user.chedk_password(_data["password"])
+        authorized = _user.check_password(_data["password"])
         if authorized:
-            expires = datetime.timedelta(hours=1)
-            access_token = create_access_token(identity=_user.id, expires_delta=expires)
+            access_token = create_access_token(identity=_user.id)
             return jsonify({"message": "You logged in successfully", "token": access_token})
     return jsonify({"message": "Either email or password are invalid"}), 400
+
+
+@app.route("/auth/logout", methods=["DELETE"])
+@jwt_required()
+def logout():
+    jti = get_jwt()['jti']
+    now = datetime.now()
+    db.session.add(bl.TokenBlockList(jti=jti, created_at=now))
+    db.session.commit()
+    return jsonify({"message": "Logged out successfully"})
 
 
 def run_it():
