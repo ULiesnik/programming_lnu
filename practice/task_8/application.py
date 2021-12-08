@@ -1,5 +1,5 @@
 import json
-
+from datetime import timedelta
 from flask import Flask, request, jsonify
 from flask_sqlalchemy import SQLAlchemy
 from flask_marshmallow import Marshmallow
@@ -13,4 +13,5 @@ ma = Marshmallow(app)
 db = SQLAlchemy(app)
 
 app.config["JWT_SECRET_KEY"] = "Key"
+app.config["JWT_ACCESS_TOKEN_EXPIRES"] = timedelta(hours=1)
 jwt = JWTManager(app)
